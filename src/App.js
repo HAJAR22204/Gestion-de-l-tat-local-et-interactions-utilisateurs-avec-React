@@ -1,23 +1,22 @@
-import logo from './logo.svg';
-import './App.css';
+// App.js
+import Incrementeur from './Incrementeur';
+import AfficheurMessage from './AfficheurMessage';
+import SaisieUtilisateur from './SaisieUtilisateur';
+import IncrementeurEffet from './IncrementeurEffet';
+import TexteDynamique from './TexteDynamique';
+import FormulaireInscription from './FormulaireInscription';
+import CompteurTitre from './CompteurTitre';
 
 function App() {
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
+    <div>
+      <Incrementeur />
+      <AfficheurMessage />
+      <SaisieUtilisateur />
+      <IncrementeurEffet />
+      <TexteDynamique />
+      <FormulaireInscription />
+      <CompteurTitre />
     </div>
   );
 }

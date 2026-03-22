@@ -1,70 +1,95 @@
-# Getting Started with Create React App
+# TP 2 : Gestion de l'etat local et interactions utilisateurs
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+## Description
 
-## Available Scripts
+Ce TP a pour objectif de mettre en pratique la gestion de l'etat local
+dans React avec le hook useState, la gestion des interactions utilisateur
+via des evenements, la creation de formulaires controles, ainsi que
+l'utilisation du hook useEffect pour gerer les effets de bord.
 
-In the project directory, you can run:
+---
 
-### `npm start`
+## Technologies utilisees
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+- React (via Create React App)
+- JavaScript ES6
+- JSX
+- Hook useState
+- Hook useEffect
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+---
 
-### `npm test`
+## Structure du projet
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+src/
+├── App.js
+├── Incrementeur.js
+├── AfficheurMessage.js
+├── SaisieUtilisateur.js
+├── IncrementeurEffet.js
+├── TexteDynamique.js
+├── FormulaireInscription.js
+├── CompteurTitre.js
+└── index.js
 
-### `npm run build`
+---
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+## Composants realises
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+### Incrementeur
+Compteur simple utilisant useState. Affiche le nombre de clics et
+permet de l'incrementer via un bouton.
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+### AfficheurMessage
+Affiche un texte par defaut qui se met a jour au clic sur un bouton
+via useState et onClick.
 
-### `npm run eject`
+### SaisieUtilisateur
+Formulaire controle avec un champ prenom. Utilise onChange pour mettre
+a jour l'etat et onSubmit pour afficher une alerte.
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+### IncrementeurEffet
+Compteur avec useEffect qui affiche un message dans la console a chaque
+changement de valeur.
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+### TexteDynamique
+Exercice 1 : affiche un texte different a chaque clic en parcourant
+un tableau de messages predefinies.
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+### FormulaireInscription
+Exercice 2 : formulaire controle avec deux champs (prenom et email)
+qui affiche les valeurs saisies a la soumission.
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+### CompteurTitre
+Exercice 3 : compteur qui utilise useEffect pour modifier dynamiquement
+le titre de l'onglet du navigateur.
 
-## Learn More
+---
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+## Methodes utilisees
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+**Hook useState :** utilise dans chaque composant pour stocker et mettre
+a jour les donnees dynamiques. Chaque modification de l'etat provoque
+un nouveau rendu du composant.
 
-### Code Splitting
+**Evenements onClick, onChange et onSubmit :** onClick declenche une
+action au clic, onChange met a jour l'etat a chaque saisie, et onSubmit
+intercepte la soumission d'un formulaire.
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
+**Formulaires controles :** la valeur de chaque champ est liee a une
+variable d'etat via la prop value et mise a jour via onChange.
 
-### Analyzing the Bundle Size
+**Hook useEffect :** declenche des effets de bord apres chaque rendu.
+Le tableau de dependances controle precisement quand l'effet s'execute.
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
+**Modification de document.title :** la propriete document.title est
+modifiee depuis un useEffect pour mettre a jour le titre de l'onglet
+en temps reel.
 
-### Making a Progressive Web App
+---
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
+## Resultats obtenus
 
-### Advanced Configuration
+![alt text](image.png)
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+---
